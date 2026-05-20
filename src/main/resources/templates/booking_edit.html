@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование бронирования | GrandHotel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="/css/hotel.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/"><i class="fas fa-hotel"></i> GrandHotel</a>
+        <div>
+            <a class="nav-link d-inline-block text-white me-3" href="/user">Главная</a>
+            <a class="nav-link d-inline-block text-white" href="/logout">Выйти</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card card-hotel">
+                <div class="card-header-hotel">
+                    <i class="fas fa-edit me-2"></i> Редактирование бронирования #<span th:text="${booking.bookingId}"></span>
+                </div>
+                <div class="card-body p-4">
+                    <div th:if="${error}" class="alert alert-danger alert-hotel" th:text="${error}"></div>
+                    <div th:if="${success}" class="alert alert-success alert-hotel" th:text="${success}"></div>
+
+                    <form th:action="@{/bookings/edit/{id}(id=${booking.bookingId})}" method="post">
+                        <!-- Текущая комната (информационная) -->
+                        <div class="mb-4 p-3 bg-light rounded">
+                            <h5><i class="fas fa-door-open me-2"></i>Текущая комната</h5>
+                            <p><strong>Номер:</strong> <span th:text="${booking.room.roomNumber}"></span><br>
+                                <strong>Тип:</strong> <span th:text="${booking.room.type}"></span><br>
+                                <strong>Цена за ночь:</strong> <span th:text="${booking.room.price} + ' ₽'"></span></p>
+                        </div>
+
+                        <!-- Выбор нового типа комнаты -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold"><i class="fas fa-exchange-alt me-2"></i>Изменить тип комнаты</label>
+                            <select name="roomType" class="form-select form-control-hotel" required>
+                                <option th:each="type : ${availableTypes}"
+                                        th:value="${type}"
+                                        th:text="${type}"
+                                        th:selected="${type == booking.room.type}"></option>
+                            </select>
+                            <small class="text-muted">Выберите другой тип, если хотите сменить комнату</small>
+                        </div>
+
+                        <!-- Новые даты -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold"><i class="fas fa-calendar-check me-2"></i>Дата заезда</label>
+                                <input type="date" name="checkIn" class="form-control form-control-hotel" required
+                                       th:value="${#dates.format(booking.checkIn, 'yyyy-MM-dd')}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold"><i class="fas fa-calendar-times me-2"></i>Дата выезда</label>
+                                <input type="date" name="checkOut" class="form-control form-control-hotel" required
+                                       th:value="${#dates.format(booking.checkOut, 'yyyy-MM-dd')}">
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info alert-hotel mt-3">
+                            <i class="fas fa-info-circle me-2"></i> После изменения дат и типа комнаты система автоматически подберёт свободную комнату.
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-hotel-primary"><i class="fas fa-save me-2"></i>Сохранить изменения</button>
+                            <a th:href="@{/bookings/my}" class="btn btn-secondary"><i class="fas fa-times me-2"></i>Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer text-center">
+    <div class="container"><p>&copy; 2025 GrandHotel. Все права защищены.</p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

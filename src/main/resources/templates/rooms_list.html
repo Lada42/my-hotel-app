@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Типы номеров | GrandHotel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="/css/hotel.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.js"></script>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/"><i class="fas fa-hotel"></i> GrandHotel</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/rooms">Типы номеров</a></li>
+                <li class="nav-item"><a class="nav-link" href="/bookings/select-dates">Забронировать</a></li>
+                <li class="nav-item"><a class="nav-link" href="/bookings/my">Мои брони</a></li>
+                <li class="nav-item"><a class="nav-link" href="/logout">Выйти</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container py-5">
+    <h2 class="fw-bold mb-4"><i class="fas fa-door-open me-2" style="color: var(--accent);"></i>Выберите тип номера</h2>
+    <div class="row g-4">
+        <div th:each="typeInfo : ${roomTypes}" class="col-md-6 col-lg-4">
+            <div class="card card-hotel h-100">
+                <div class="card-body text-center p-4">
+                    <i class="fas fa-bed fa-3x mb-3" style="color: var(--accent);"></i>
+                    <h4 th:text="${typeInfo.type}"></h4>
+                    <p class="text-muted" th:text="${typeInfo.description}"></p>
+                    <p class="h5 text-primary" th:text="'₽' + ${typeInfo.price} + ' / ночь'"></p>
+                    <div class="mt-3">
+                        <a th:href="@{/bookings/select-dates(roomType=${typeInfo.type})}" class="btn btn-hotel-primary btn-sm">Забронировать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="footer text-center">
+    <div class="container"><p>&copy; 2025 GrandHotel. Все права защищены.</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

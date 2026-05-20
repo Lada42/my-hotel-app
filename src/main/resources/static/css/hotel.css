@@ -1,0 +1,159 @@
+:root {
+    --primary: #1a2a3a;
+    --primary-light: #2c3e50;
+    --accent: #e67e22;
+    --accent-hover: #d35400;
+    --success: #27ae60;
+    --danger: #e74c3c;
+    --light-bg: #f8f9fa;
+    --border-radius: 16px;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    min-height: 100vh;
+}
+
+.navbar {
+    background: var(--primary);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+}
+
+.navbar-brand i {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+.card-hotel {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.card-hotel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-header-hotel {
+    background: var(--primary);
+    color: white;
+    padding: 1.2rem 1.5rem;
+    font-weight: 600;
+    border-bottom: 3px solid var(--accent);
+}
+
+.btn-hotel-primary {
+    background: var(--accent);
+    border: none;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-hotel-primary:hover {
+    background: var(--accent-hover);
+    transform: scale(1.02);
+}
+
+.btn-hotel-outline {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+}
+
+.btn-hotel-outline:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.table-hotel {
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+}
+
+.table-hotel thead {
+    background: var(--primary-light);
+    color: white;
+}
+
+.table-hotel th, .table-hotel td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.form-control-hotel {
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s;
+}
+
+.form-control-hotel:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
+}
+
+.alert-hotel {
+    border-radius: 12px;
+    border-left: 4px solid;
+}
+
+.alert-success-custom {
+    background: #d4edda;
+    border-left-color: var(--success);
+    color: #155724;
+}
+
+.alert-danger-custom {
+    background: #f8d7da;
+    border-left-color: var(--danger);
+    color: #721c24;
+}
+
+.badge-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-available {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-occupied {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.footer {
+    background: var(--primary);
+    color: #ccc;
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+.text-accent {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+.text-accent:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
